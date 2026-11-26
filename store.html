@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Store — Products</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="" crossorigin="anonymous">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+  <style>
+    :root{--accent:#0d6efd}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0}
+    .hero{background:#f8f9fa;padding:4rem 0;text-align:center}
+    .product-card img{object-fit:cover;height:200px}
+    .badge-sale{background:#dc3545;color:#fff;font-weight:600;padding:.25rem .5rem;border-radius:.25rem}
+    footer{background:#212529;color:#fff;padding:3rem 0}
+    .nav-icon{font-size:1.05rem}
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+          <img src="images/logo.png" alt="Logo" style="height:36px;width:auto">
+          <span class="fw-bold">ShopName</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#featured">Featured</a></li>
+            <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+            <li class="nav-item"><a class="nav-link" href="#new-arrivals">New</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            <li class="nav-item ms-3">
+              <a class="nav-link nav-icon" href="#" aria-label="Search"><i class="fa-regular fa-magnifying-glass"></i></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-icon" href="#" aria-label="Cart"><i class="fa-regular fa-bag-shopping"></i></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <h1 class="display-6 mb-2">Discover Essentials for Every Day</h1>
+        <p class="lead mb-3">Curated products with fast shipping and easy returns.</p>
+        <a class="btn btn-primary" href="#featured">Shop Featured</a>
+      </div>
+    </section>
+
+    <section id="featured" class="py-5">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="h4 m-0">Featured Products</h2>
+          <a href="#categories" class="text-decoration-none">Browse categories →</a>
+        </div>
+        <div class="row g-4">
+          <article class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card product-card h-100">
+              <img src="images/product-1.jpg" class="card-img-top" alt="Classic sneakers">
+              <div class="card-body d-flex flex-column">
+                <h3 class="h6 card-title mb-1">Classic Sneakers</h3>
+                <p class="text-muted small mb-2">Comfortable everyday footwear</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="fw-bold">₹2,499</span>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-sm" type="button">View</button>
+                    <button class="btn btn-primary btn-sm" type="button">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card product-card h-100">
+              <div class="position-relative">
+                <img src="images/product-2.jpg" class="card-img-top" alt="Minimal watch">
+                <span class="position-absolute top-0 end-0 m-2 badge-sale">-20%</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h6 card-title mb-1">Minimal Watch</h3>
+                <p class="text-muted small mb-2">Water-resistant, 2-year battery</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="fw-bold">₹3,999</span>
+                    <small class="text-muted d-block"><s>₹4,999</s></small>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-sm">View</button>
+                    <button class="btn btn-primary btn-sm">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card product-card h-100">
+              <img src="images/product-3.jpg" class="card-img-top" alt="Everyday backpack">
+              <div class="card-body d-flex flex-column">
+                <h3 class="h6 card-title mb-1">Everyday Backpack</h3>
+                <p class="text-muted small mb-2">Laptop compartment, breathable back</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <div><span class="fw-bold">₹1,799</span></div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-sm">View</button>
+                    <button class="btn btn-primary btn-sm">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card product-card h-100">
+              <img src="images/product-4.jpg" class="card-img-top" alt="Functional water bottle">
+              <div class="card-body d-flex flex-column">
+                <h3 class="h6 card-title mb-1">Insulated Bottle</h3>
+                <p class="text-muted small mb-2">Keeps drinks cold for 24h</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <div><span class="fw-bold">₹899</span></div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-sm">View</button>
+                    <button class="btn btn-primary btn-sm">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories" class="py-5 bg-light">
+      <div class="container">
+        <h2 class="h5 mb-3">Shop by Category</h2>
+        <div class="row g-3">
+          <div class="col-sm-6 col-md-4 col-lg-3">
+            <a class="card h-100 text-decoration-none text-dark" href="#">
+              <img src="images/cat-shoes.jpg" class="card-img-top" alt="Shoes">
+              <div class="card-body">
+                <h3 class="h6 mb-0">Shoes</h3>
+                <small class="text-muted">Running, casual, formal</small>
+              </div>
+            </a>
+          </div>
+          <div class="col-sm-6 col-md-4 col-lg-3">
+            <a class="card h-100 text-decoration-none text-dark" href="#">
+              <img src="images/cat-watches.jpg" class="card-img-top" alt="Watches">
+              <div class="card-body">
+                <h3 class="h6 mb-0">Watches</h3>
+                <small class="text-muted">Stylish & durable</small>
+              </div>
+            </a>
+          </div>
+          <div class="col-sm-6 col-md-4 col-lg-3">
+            <a class="card h-100 text-decoration-none text-dark" href="#">
+              <img src="images/cat-bags.jpg" class="card-img-top" alt="Bags">
+              <div class="card-body">
+                <h3 class="h6 mb-0">Bags</h3>
+                <small class="text-muted">Work & travel</small>
+              </div>
+            </a>
+          </div>
+          <div class="col-sm-6 col-md-4 col-lg-3">
+            <a class="card h-100 text-decoration-none text-dark" href="#">
+              <img src="images/cat-accessories.jpg" class="card-img-top" alt="Accessories">
+              <div class="card-body">
+                <h3 class="h6 mb-0">Accessories</h3>
+                <small class="text-muted">Jewelry & more</small>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="new-arrivals" class="py-5">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="h5 m-0">New Arrivals</h2>
+          <a href="#" class="text-decoration-none">View all →</a>
+        </div>
+        <div class="row g-4">
+          <!-- Additional product cards could be generated here -->
+          <div class="col-12 text-center text-muted">New items added weekly.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="mt-5">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-md-4">
+          <h5 class="mb-2">ShopName</h5>
+          <p class="small text-muted">Quality products, transparent pricing, and reliable delivery.</p>
+        </div>
+        <div class="col-md-2">
+          <h6 class="mb-2">Shop</h6>
+          <ul class="list-unstyled small">
+            <li><a class="text-decoration-none text-light" href="#">Featured</a></li>
+            <li><a class="text-decoration-none text-light" href="#">New</a></li>
+            <li><a class="text-decoration-none text-light" href="#">Sale</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6 class="mb-2">Contact</h6>
+          <p class="small mb-1">support@shopname.example</p>
+          <p class="small mb-0">+1 (555) 123-4567</p>
+        </div>
+        <div class="col-md-3">
+          <h6 class="mb-2">Follow</h6>
+          <div class="d-flex gap-2">
+            <a class="btn btn-outline-light btn-sm" href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a class="btn btn-outline-light btn-sm" href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a class="btn btn-outline-light btn-sm" href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="border-top mt-4 pt-3 small text-muted d-flex justify-content-between">
+        <div>© <span id="year"></span> ShopName. All rights reserved.</div>
+        <div><a class="text-decoration-none text-muted" href="#">Terms & Privacy</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="" crossorigin="anonymous"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout Payment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #f7f7f7;
+      flex-direction: column;
+      perspective: 1000px;
+      overflow-x: hidden;
+    }
+
+    .payment-container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      font-size: 18px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .flipping {
+      animation: flip3D 0.8s ease forwards;
+    }
+
+    @keyframes flip3D {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    .animation-container {
+      display: none;
+      text-align: center;
+      margin-top: 30px;
+      animation: popIn 1s ease forwards;
+      transform-style: preserve-3d;
+    }
+
+    .oggy-animation {
+      width: 280px;
+      animation: spin3D 2s ease-in-out infinite alternate;
+    }
+
+    .success-text {
+      font-size: 24px;
+      color: green;
+      font-weight: bold;
+      margin-top: 15px;
+      opacity: 0;
+      transform: scale(0.5) rotateX(90deg);
+      animation: textPop 1s ease forwards 0.5s;
+    }
+
+    #trackOrderBtn {
+      display: none;
+      margin-top: 20px;
+      background: #28a745;
+    }
+
+    .tracking-container {
+      display: none;
+      margin-top: 30px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      animation: popIn 1s ease forwards;
+      width: 420px;
+      position: relative;
+    }
+
+    .progress-bar {
+      position: relative;
+      height: 10px;
+      background: #ddd;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #28a745;
+      transition: width 1s ease;
+    }
+
+    .truck {
+      position: absolute;
+      top: -45px;
+      left: 0%;
+      width: 60px;
+      transition: left 1s ease;
+      animation: bounce 0.6s infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-5px); }
+    }
+
+    .tracking-step {
+      margin: 15px 0;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      opacity: 0.3;
+      transform: translateX(-50px);
+      transition: all 0.6s ease;
+    }
+
+    .tracking-step.active {
+      opacity: 1;
+      transform: translateX(0);
+      color: #28a745;
+      font-weight: bold;
+    }
+
+    .circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ccc;
+      margin-right: 10px;
+      transition: background 0.6s ease;
+    }
+
+    .tracking-step.active .circle {
+      background: #28a745;
+    }
+
+    .parcel {
+      display: none;
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      width: 120px;
+      height: 100px;
+      perspective: 800px;
+    }
+
+    .box {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background: #d19a43;
+      border: 3px solid #8a5a23;
+      border-radius: 5px;
+      box-shadow: inset 0 -10px 15px rgba(0,0,0,0.2);
+    }
+
+    .lid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 30px;
+      background: #c1852f;
+      border-bottom: 3px solid #8a5a23;
+      transform-origin: top;
+      transition: transform 1s ease;
+    }
+
+    .glow {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(255,255,0,0.8), rgba(255,255,0,0));
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      z-index: -1;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.6; }
+      50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.6; }
+    }
+
+    .thank-you {
+      display: none;
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      font-size: 22px;
+      font-weight: bold;
+      color: #ff6600;
+      opacity: 0;
+    }
+
+    .thank-you.show {
+      display: block;
+      animation: floatUp 2.5s ease forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+      50% { transform: translate(-50%, -90%) scale(1.2); opacity: 1; }
+      100% { transform: translate(-50%, -140%) scale(1); opacity: 0; }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0) rotateY(90deg); opacity: 0; }
+      100% { transform: scale(1) rotateY(0deg); opacity: 1; }
+    }
+
+    @keyframes spin3D {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+
+    @keyframes textPop {
+      0% { opacity: 0; transform: scale(0.5) rotateX(90deg); }
+      100% { opacity: 1; transform: scale(1) rotateX(0deg); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="payment-container" id="paymentFormContainer">
+    <h2>Payment Details</h2>
+    <form id="paymentForm">
+      <div class="form-group"><input type="text" id="cardName" placeholder="Cardholder Name" required></div>
+      <div class="form-group"><input type="email" id="email" placeholder="Email (must be Gmail)" required></div>
+      <div class="form-group"><input type="text" id="cardNumber" placeholder="Card Number" required></div>
+      <div class="form-group"><input type="month" id="expiry" required></div>
+      <div class="form-group"><input type="password" id="cvv" placeholder="CVV" required></div>
+      <button type="submit" id="payButton">Pay Now</button>
+    </form>
+  </div>
+
+  <div class="animation-container" id="animationContainer">
+    <img src="https://media.tenor.com/gHygBs_JkKwAAAAj/moving-boxes.gif" alt="Oggy Animation" class="oggy-animation">
+    <div class="success-text">Payment Successful! 🎉</div>
+    <button id="trackOrderBtn">Track Order</button>
+  </div>
+
+  <div class="tracking-container" id="trackingContainer">
+    <h2>Order Tracking</h2>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+      <img src="https://media.tenor.com/UYQmTw_buE8AAAAi/delivery-truck.gif" alt="Delivery Truck" class="truck" id="truck">
+    </div>
+    <div class="tracking-step" id="step1"><div class="circle"></div> Order Placed</div>
+    <div class="tracking-step" id="step2"><div class="circle"></div> Packed</div>
+    <div class="tracking-step" id="step3"><div class="circle"></div> Shipped</div>
+    <div class="tracking-step" id="step4"><div class="circle"></div> Out for Delivery</div>
+    <div class="tracking-step" id="step5"><div class="circle"></div> Delivered</div>
+
+    <div class="parcel" id="parcel">
+      <div class="box">
+        <div class="lid" id="lid"></div>
+      </div>
+      <div class="glow" id="glow"></div>
+      <div class="thank-you" id="thankYou">Thank You for Shopping! 🛍️</div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('paymentForm');
+    const payButton = document.getElementById('payButton');
+    const paymentFormContainer = document.getElementById('paymentFormContainer');
+    const animationContainer = document.getElementById('animationContainer');
+    const trackOrderBtn = document.getElementById('trackOrderBtn');
+    const trackingContainer = document.getElementById('trackingContainer');
+    const steps = document.querySelectorAll('.tracking-step');
+    const progressFill = document.getElementById('progressFill');
+    const truck = document.getElementById('truck');
+    const parcel = document.getElementById('parcel');
+    const lid = document.getElementById('lid');
+    const glow = document.getElementById('glow');
+    const thankYou = document.getElementById('thankYou');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const cardNumber = document.getElementById('cardNumber').value.trim();
+      const cvv = document.getElementById('cvv').value.trim();
+      const expiry = document.getElementById('expiry').value;
+
+      // -- EMAIL validation: must be a gmail address
+      function isValidGmailAddress(em) {
+        if (!em) return false;
+        // Basic email format check
+        const basicEmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!basicEmailRegex.test(em)) return false;
+        // Check for Gmail domain (case-insensitive)
+        return em.toLowerCase().endsWith('@gmail.com');
+      }
+
+      // -- Card number (Luhn)
+      function isValidCardNumber(num) {
+        const cleanNum = num.replace(/\D/g, '');
+        let sum = 0, shouldDouble = false;
+        for (let i = cleanNum.length - 1; i >= 0; i--) {
+          let digit = parseInt(cleanNum.charAt(i));
+          if (shouldDouble) { digit *= 2; if (digit > 9) digit -= 9; }
+          sum += digit;
+          shouldDouble = !shouldDouble;
+        }
+        return cleanNum.length >= 13 && cleanNum.length <= 19 && sum % 10 === 0;
+      }
+
+      // -- Expiry validation
+      function isValidExpiry(date) {
+        if (!date) return false;
+        const [year, month] = date.split('-').map(Number);
+        const now = new Date();
+        return new Date(year, month - 1) >= new Date(now.getFullYear(), now.getMonth());
+      }
+
+      // -- CVV validation
+      function isValidCVV(code) { return /^\d{3,4}$/.test(code); }
+
+      // -- Perform validations (order: email first)
+      if (!isValidGmailAddress(email)) {
+        return alert('❌ Please enter a valid Gmail address (example: yourname@gmail.com).');
+      }
+
+      if (!isValidCardNumber(cardNumber)) {
+        return alert('❌ Invalid card number.');
+      }
+
+      if (!isValidExpiry(expiry)) {
+        return alert('⚠️ Card has expired or invalid expiry date.');
+      }
+
+      if (!isValidCVV(cvv)) {
+        return alert('❌ Invalid CVV. Must be 3 or 4 digits.');
+      }
+
+      // All good → proceed with animation
+      payButton.classList.add('flipping');
+
+      setTimeout(() => {
+        paymentFormContainer.style.display = 'none';
+        animationContainer.style.display = 'block';
+        setTimeout(() => { trackOrderBtn.style.display = 'block'; }, 1500);
+      }, 900);
+    });
+
+    trackOrderBtn.addEventListener('click', () => {
+      animationContainer.style.display = 'none';
+      trackingContainer.style.display = 'block';
+      steps.forEach((step, index) => {
+        setTimeout(() => {
+          step.classList.add('active');
+          progressFill.style.width = ((index + 1) / steps.length) * 100 + "%";
+          truck.style.left = ((index + 1) / steps.length) * 100 + "%";
+
+          if (index === steps.length - 1) {
+            setTimeout(() => {
+              parcel.style.display = 'block';
+              setTimeout(() => {
+                lid.style.transform = 'rotateX(150deg)';
+                glow.style.display = 'block';
+                setTimeout(() => { thankYou.classList.add('show'); }, 1000);
+              }, 1000);
+            }, 1200);
+          }
+        }, index * 1500);
+      });
+    });
+  </script>
+
+</body>
+</html>

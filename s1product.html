@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Web Page</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .small-img-group {
+      display: flex;
+      justify-content: space-around;
+    }
+    .small-img-col {
+      flex-basis: 24%;
+      cursor: pointer;
+    }
+    .sproduct select {
+      display: block;
+      padding: 5px 10px;
+    }
+    .sproduct input {
+      width: 50px;
+      height: 40px;
+      padding-left: 16px;
+      font-size: 16px;
+      margin-right: 10px;
+    }
+    .sproduct input:focus {
+      outline: none;
+    }
+    .buy-btn {
+      background-color: crimson;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .buy-btn:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 fixed-top">
+    <div class="container">
+      <img src="images/logo.png" alt="Logo" />
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span><i id="bar" class="fas fa-bars"></i></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ml-auto ">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact us</a></li>
+          <li class="nav-item">
+            <i class="fal fa-search"></i>
+            <a href="cart.html"><i class="fal fa-shopping-bag"></i></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PRODUCT SECTION -->
+  <section class="container sproduct my-5 pt-5">
+    <div class="row mt-5">
+      <div class="col-lg-5 col-md-12 col-12">
+        <img class="img-fluid w-100 pb-1" src="shop/24e60b824fa4a4cc39ed2352fe12ea05.png" id="MainImg" alt="">
+        <div class="small-img-group">
+          <div class="small-img-col"><img src="shop/24e60b824fa4a4cc39ed2352fe12ea05.png" class="small-img" width="100%"></div>
+          <div class="small-img-col"><img src="shop/ladies-plain-one-piece-dress-1000x1000.jpg" class="small-img" width="100%"></div>
+          <div class="small-img-col"><img src="shop/12393288_fpx.jpg" class="small-img" width="100%"></div>
+          <div class="small-img-col"><img src="shop/OIP.jpg" class="small-img" width="100%"></div>
+        </div>
+      </div>
+      <div class="col-lg-5 col-md-12 col-12">
+        <h6>Home / T-shirt</h6>
+        <h3 class="py-4 product-name">Women's Bodycon dress</h3>
+        <h2 class="product-price">₹400</h2>
+        <select class="my-3">
+          <option>Select size</option>
+          <option>XXL</option>
+          <option>XL</option>
+          <option>M</option>
+          <option>L</option>
+        </select>
+        <input type="number" value="1" min="1" class="product-qty">
+        <button class="buy-btn add-to-cart">Add to cart</button>
+        <h4 class="mt-5 mb-5">Product Details</h4>
+        <span>The Gildan Ultra Cotton T-shirt is made from a substantial 6.0 oz fabric constructed from 100% cotton...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="mt-5 py-5">
+    <div class="row container-fluid pt-5">
+      <div class="footer-one col-lg-3 col-md-6 col-12">
+        <img src="images/logo.png" alt="">
+        <p>bootstrapping learning curve lean startup disruptive. Marketing long tail disruptive agile development partner...</p>
+      </div>
+      <div class="footer-one col-lg-3 col-md-6 col-12 mb-3">
+        <h5 class="pb-2">Featured</h5>
+        <ul class="text-uppercase list-unstyled">
+          <li><a href="#">Watches</a></li>
+          <li><a href="#">Men</a></li>
+          <li><a href="#">Women</a></li>
+          <li><a href="#">Boys</a></li>
+          <li><a href="#">Girls</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Shoes</a></li>
+          <li><a href="#">Clothes</a></li>
+        </ul>
+      </div>
+      <div class="footer-one col-lg-3 col-md-6 col-12 mb-3">
+        <h5 class="pb-2">Contact Us</h5>
+        <div><h6 class="text-uppercase">Address</h6><p>Bhubneswar, Sahid Nagar</p></div>
+        <div><h6 class="text-uppercase">Phone</h6><p>7736877882</p></div>
+        <div><h6 class="text-uppercase">Email</h6><p>xyz@gmail.com</p></div>
+      </div>
+      <div class="footer-one col-lg-3 col-md-6 col-12">
+        <h5 class="pb-2">Instagram</h5>
+        <div class="row">
+          <img class="img-fluid w-25 h-100 m-2" src="images/1 (6).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/2 (6).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/3 (3).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/4 (4).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/5 (1).jpg" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="copyright mt-5">
+      <div class="row container mx-auto">
+        <div class="col-lg-3 col-md-6 col-12 mb-4"><img src="images/payment.png" alt=""></div>
+        <div class="col-lg-4 col-md-6 col-12 mb-2"><p>© 2017 All Rights Reserved Terms of Use and Privacy Policy</p></div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Small image switching
+    var MainImg = document.getElementById('MainImg');
+    var smallimg = document.getElementsByClassName('small-img');
+    for (let i = 0; i < smallimg.length; i++) {
+      smallimg[i].onclick = function () {
+        MainImg.src = smallimg[i].src;
+      }
+    }
+
+    // Add to cart logic
+    document.querySelector(".add-to-cart").addEventListener("click", function () {
+      let name = document.querySelector(".product-name").textContent;
+      let price = parseInt(document.querySelector(".product-price").textContent.replace("₹", "").trim());
+      let qty = parseInt(document.querySelector(".product-qty").value);
+      let image = document.getElementById("MainImg").src;
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      // Check if product already exists in cart
+      let existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.quantity += qty;
+      } else {
+        cart.push({ name, price, quantity: qty, image });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("Product added to cart!");
+      window.location.href = "cart.html"; // redirect to cart
+    });
+  </script>
+</body>
+</html>

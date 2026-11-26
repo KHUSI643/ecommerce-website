@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial</title>
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+    crossorigin="anonymous">
+
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 fixed-centre">
+    <div class="container">
+      <img src="images/logo.png" alt="Logo" />
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span><i id="bar" class="fas fa-bars"></i></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ml-auto ">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="shop.html">shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact us</a></li>
+          <li class="nav-item">
+            <i class="fal fa-search"></i>
+            <a href="cart.html"><i class="fal fa-shopping-bag"></i></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE TITLE -->
+  <section id="blog-home" class="pt-5 mt-5 container my-5">
+    <h1 class="font-weight-bold pt-5">Shopping Cart</h1>
+    <hr>
+  </section>
+
+  <!-- CART TABLE -->
+  <section id="cart-container" class="container">
+    <table width="100%">
+      <thead>
+        <tr>
+          <td>Remove</td>
+          <td>Images</td>
+          <td>Product</td>
+          <td>Price</td>
+          <td>Quantity</td>
+          <td>Total</td>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Items will be loaded from localStorage -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CART TOTAL / COUPON -->
+  <section id="cart-bottom" class="container">
+    <div class="row">
+      <div class="coupon col-lg col-md-6 col-12 mb-4">
+        <div>
+          <h5>COUPON</h5>
+          <p>Enter your coupon code if you have.</p>
+          <input type="text" placeholder="coupon code">
+          <button onclick="location.href='checkout.html'">APPLY COUPON</button>
+        </div>
+      </div>
+      <div class="total col-lg col-md-6 col-12 mb-4">
+        <div>
+          <h5>CART TOTAL</h5>
+          <div class="d-flex justify-content-between">
+            <h6>Subtotal</h6>
+            <p id="subtotal">0</p>
+          </div>
+          <div class="d-flex justify-content-between">
+            <h6>Shipping</h6>
+            <p>100</p>
+          </div>
+          <hr class="second-hr">
+          <div class="d-flex justify-content-between">
+            <h6>Total</h6>
+            <p id="grandtotal">0</p>
+          </div>
+          <button onclick="location.href='checkout.html' ">PROCEED TO CHECKOUT</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="mt-5 py-5">
+    <div class="row container-fluid pt-5">
+      <div class="footer-one col-lg-3 col-md-6 col-12">
+        <img src="images/logo.png" alt="">
+        <p> bootstrapping learning curve lean startup disruptive.Marketing long tail disruptive agile
+          development partner...</p>
+      </div>
+      <div class="footer-one col-lg-3 col-md-6 col-12 mb-3">
+        <h5 class="pb-2"> Featured</h5>
+        <ul class="text-uppercase list-unstyled">
+          <li><a href="#">Watches</a></li>
+          <li><a href="#">men</a></li>
+          <li><a href="#">women</a></li>
+          <li><a href="#">boys</a></li>
+          <li><a href="#">girls</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">shoes</a></li>
+          <li><a href="#">clothes</a></li>
+        </ul>
+      </div>
+      <div class="footer-one col-lg-3 col-md-6 col-12 mb-3">
+        <h5 class="pb-2"> Contact Us</h5>
+        <div><h6 class="text-uppercase">Address</h6><p>Bhubneswr,sahid nagar</p></div>
+        <div><h6 class="text-uppercase">Phone</h6><p>7736877882</p></div>
+        <div><h6 class="text-uppercase">EMAIL</h6><p>xyz@gmail.com</p></div>
+      </div>
+      <div class="footer-one col-lg-3 col-md-6 col-12">
+        <h5 class="pb-2">Instagram</h5>
+        <div class="row">
+          <img class="img-fluid w-25 h-100 m-2" src="images/1 (6).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/2 (6).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/3 (3).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/4 (4).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/5 (1).jpg" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="copyright mt-5">
+      <div class="row container mx-auto">
+        <div class="col-lg-3 col-md-6 col-12 mb-4"><img src="images/payment.png" alt=""></div>
+        <div class="col-lg-4 col-md-6 col-12 mb-2"><p>© 2017 All Rights Reserved Terms of Use and Privacy Policy</p></div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.1/dist/umd/popper.min.js"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.min.js"
+    crossorigin="anonymous"></script>
+
+  <script>
+    function updateCart() {
+      let prices = document.querySelectorAll('.price');
+      let qtys = document.querySelectorAll('.qty');
+      let totals = document.querySelectorAll('.total');
+      let subtotal = 0;
+
+      for (let i = 0; i < prices.length; i++) {
+        let price = parseInt(prices[i].textContent.trim());
+        let qty = parseInt(qtys[i].value);
+        let totalPrice = price * qty;
+        totals[i].textContent = totalPrice;
+        subtotal += totalPrice;
+      }
+
+      document.getElementById('subtotal').textContent = subtotal;
+      document.getElementById('grandtotal').textContent = subtotal + 100; // subtotal + shipping
+    }
+
+    // Save Cart to localStorage
+    function saveCart() {
+      let rows = document.querySelectorAll("#cart-container tbody tr");
+      let cart = [];
+      rows.forEach(row => {
+        let name = row.querySelector("h5").textContent;
+        let price = parseInt(row.querySelector(".price").textContent.trim());
+        let qty = parseInt(row.querySelector(".qty").value);
+        let image = row.querySelector("img").getAttribute("src");
+        cart.push({ name, price, quantity: qty, image });
+      });
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    // Load Cart from localStorage
+    function loadCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let tbody = document.querySelector("#cart-container tbody");
+      tbody.innerHTML = "";
+      cart.forEach(item => {
+        let totalPrice = item.price * item.quantity;
+        let row = `
+          <tr>
+            <td><a href="#" class="remove-item"><i class="fas fa-trash-alt"></i></a></td>
+            <td><img src="${item.image}" alt=""></td>
+            <td><h5>${item.name}</h5></td>
+            <td class="price">${item.price}</td>
+            <td><input class="qty w-25 pl-1" value="${item.quantity}" type="number" min="1" onchange="updateCart(); saveCart();"></td>
+            <td class="total">${totalPrice}</td>
+          </tr>
+        `;
+        tbody.innerHTML += row;
+      });
+
+      // Rebind delete buttons
+      document.querySelectorAll(".remove-item").forEach(btn => {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          this.closest("tr").remove();
+          updateCart();
+          saveCart();
+        });
+      });
+
+      updateCart();
+    }
+
+    window.onload = loadCart;
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Web Page</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .small-img-group {
+      display:flex;
+      justify-content: space-around;
+    }
+    .small-img-col {
+      flex-basis:24%;
+      cursor: pointer;
+    }
+    .sproduct select{
+      display: block;
+      padding: 5px 10px;
+    }
+    .sproduct input{
+      width: 50px;
+      height: 40px;
+      padding-left:16px;
+      font-size:16px;
+      margin-right:10px;
+    }
+    .sproduct input:focus {
+      outline: none;
+    }
+    .buy-btn{
+      background-color: crimson;
+      opacity: 1;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    /* Search Box */
+    #searchBox {
+      transition: all 0.3s ease-in-out;
+      width: 0;
+      opacity: 0;
+    }
+    #searchBox.active {
+      width: 200px;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 fixed-top">
+    <div class="container">
+      <img src="images/logo.png" alt="Logo" />
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span ><i id="bar" class="fas fa-bars"></i></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact us</a></li>
+          <li class="nav-item d-flex align-items-center">
+            <input type="text" id="searchBox" class="form-control form-control-sm me-2 d-inline-block" placeholder="Search products...">
+            <i class="fal fa-search" id="searchIcon" style="cursor:pointer;"></i>
+            <a href="cart.html" class="ms-3"><i class="fal fa-shopping-bag"></i></a>
+          </li>
+        </ul>  
+      </div>
+    </div>
+  </nav>
+
+  <!-- PRODUCT 1 -->
+  <section id="product1" class="container sproduct my-5 pt-5">
+    <div class="row mt-5">
+      <div class="col-lg-5 col-md-12 col-12">
+        <img class="img-fluid w-100 pb-1" src="shop/1 (7).jpg" id="MainImg1" alt="">
+        <div class="small-img-group">
+          <div class="small-img-col"><img src="shop/1 (7).jpg" width="100%" class="small-img" alt=""></div>
+          <div class="small-img-col"><img src="shop/25.jpg" width="100%" class="small-img" alt=""></div>
+          <div class="small-img-col"><img src="shop/26.jpg" width="100%" class="small-img" alt=""></div>
+          <div class="small-img-col"><img src="shop/24.jpg" width="100%" class="small-img" alt=""></div>
+        </div>
+      </div>
+      <div class="col-lg-5 col-md-12 col-12">
+        <h6>Home/T-shirt</h6>
+        <h3 class="py-4">Men's Fashion T shirt</h3>
+        <h2>₹400</h2>
+        <select class="my-3">
+          <option>Select size</option>
+          <option>XXL</option>
+          <option>XL</option>
+          <option>M</option>
+          <option>L</option>
+        </select>
+        <input type="number" value="1">
+        <button class="buy-btn add-to-cart">Add to cart</button>
+        <h4 class="mt-5 mb-5">Product Details</h4>
+        <span>The Gildan Ultra Cotton T-shirt is made from a substantial 6.0 ozpor sg. yd. fabric constructed from 100% cotton, this classic preshrunk jersey knit provides unmatched comfort with each wear.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED PRODUCTS -->
+  <section id="related-products" class="my-5 py-5">
+    <div class="container text-center mt-5 py-5">
+      <h3>Related Products</h3>
+      <hr class="mx-auto">
+      <p>Here are some products you may also like</p>
+    </div>
+    <div class="row mx-auto container-fluid">
+      <div class="product text-center col-lg-3 col-md-4 col-12">
+        <img class="img-fluid mb-3" src="images/kt.jpg" alt="">
+        <h5 class="p-name">bag</h5>
+        <h4 class="p-price">₹600</h4>
+        <button class="buy-btn">Buy Now</button>
+      </div>
+      <div class="product text-center col-lg-3 col-md-4 col-12">
+        <img class="img-fluid mb-3" src="images/hk.jpg" alt="">
+        <h5 class="p-name">Casual shirt</h5>
+        <h4 class="p-price">₹1200</h4>
+        <button class="buy-btn">Buy Now</button>
+      </div>
+      <div class="product text-center col-lg-3 col-md-4 col-12">
+        <img class="img-fluid mb-3" src="images/2 (5).jpg" alt="">
+        <h5 class="p-name">Watch</h5>
+        <h4 class="p-price">₹2000</h4>
+        <button class="buy-btn">Buy Now</button>
+      </div>
+      <div class="product text-center col-lg-3 col-md-4 col-12">
+        <img class="img-fluid mb-3" src="images/3297KM01_3.jpg" alt="">
+        <h5 class="p-name">WATCH</h5>
+        <h4 class="p-price">₹3500</h4>
+        <button class="buy-btn">Buy Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="mt-5 py-5">
+    <div class="row container-fluid pt-5">
+      <div class="footer-one col-lg-3 col-md-6 col-12">
+        <img src="images/logo.png" alt="">
+        <p>bootstrapping learning curve lean startup disruptive...</p>
+      </div>
+      <div class="footer-one col-lg-3 col-md-6 col-12 mb-3">
+        <h5 class="pb-2">Featured</h5>
+        <ul class="text-uppercase list-unstyled">
+          <li><a href="#">Watches</a></li>
+          <li><a href="#">Men</a></li>
+          <li><a href="#">Women</a></li>
+          <li><a href="#">Boys</a></li>
+          <li><a href="#">Girls</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Shoes</a></li>
+          <li><a href="#">Clothes</a></li>
+        </ul>
+      </div>
+      <div class="footer-one col-lg-3 col-md-6 col-12 mb-3">
+        <h5 class="pb-2">Contact Us</h5>
+        <div><h6 class="text-uppercase">Address</h6><p>Bhubneswr, Sahid Nagar</p></div>
+        <div><h6 class="text-uppercase">Phone</h6><p>7736877882</p></div>
+        <div><h6 class="text-uppercase">Email</h6><p>xyz@gmail.com</p></div>
+      </div>
+      <div class="footer-one col-lg-3 col-md-6 col-12">
+        <h5 class="pb-2">Instagram</h5>
+        <div class="row">
+          <img class="img-fluid w-25 h-100 m-2" src="images/1 (6).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/2 (6).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/3 (3).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/4 (4).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/5 (1).jpg" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="copyright mt-5">
+      <div class="row container mx-auto">
+        <div class="col-lg-3 col-md-6 col-12 mb-4">
+          <img src="images/payment.png" alt="">
+        </div>
+        <div class="col-lg-4 col-md-6 col-12 mb-2">
+          <p>© 2017 All Rights Reserved Terms of Use and Privacy Policy</p>
+        </div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>  
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"></script>
+
+  <!-- ✅ JS -->
+  <script>
+    // Thumbnails click -> change main image
+    const MainImg1 = document.getElementById("MainImg1");
+    const smallImgs = document.querySelectorAll(".small-img");
+    smallImgs.forEach(img => {
+      img.addEventListener("click", () => {
+        MainImg1.src = img.src;
+      });
+    });
+
+    // Add to Cart
+    function addToCart(product) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      window.location.href = "cart.html";
+    }
+    document.querySelectorAll(".add-to-cart").forEach(button => {
+      button.addEventListener("click", function () {
+        const productElement = this.closest(".col-lg-5.col-md-12.col-12");
+        const product = {
+          name: productElement.querySelector("h3").innerText,
+          price: productElement.querySelector("h2").innerText.replace("₹",""),
+          image: document.querySelector("#MainImg1").src,
+          quantity: productElement.querySelector("input[type=number]").value
+        };
+        addToCart(product);
+      });
+    });
+
+    // Search Toggle
+    const searchIcon = document.getElementById("searchIcon");
+    const searchBox = document.getElementById("searchBox");
+    searchIcon.addEventListener("click", () => {
+      searchBox.classList.toggle("active");
+      searchBox.focus();
+    });
+  </script>
+</body>
+</html>

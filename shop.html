@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop</title>
+
+  <!-- Bootstrap & Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .product img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+    #Featured > div.row.mx-auto.container > nav > ul > li.page-item.active > a {
+      background-color: black;
+    }
+    #Featured > div.row.mx-auto.container > nav > ul > li:nth-child(n):hover>a {
+      background-color: crimson;
+      color: #fff;
+    }
+    .pagination a { color: black; }
+    #searchBox {
+      max-width: 200px;
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 fixed-centre">
+    <div class="container">
+      <img src="images/logo.png" alt="Logo" />
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span><i id="bar" class="fas fa-bars"></i></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact Us</a></li>
+          <li class="nav-item d-flex align-items-center">
+            
+            <input type="text" id="searchBox" class="form-control form-control-sm d-none" placeholder="Search...">
+            
+            <i id="searchIcon" class="fal fa-search ms-2" style="cursor:pointer;"></i>
+            
+            <a href="cart.html"><i class="fal fa-shopping-bag ms-2"></i></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- FEATURED PRODUCTS -->
+  <section id="Featured" class="my-5 pb-5">
+    <div class="container mt-5 py-5">
+      <h2 class="font-weight-bold">Our Featured</h2>
+      <hr>
+      <p>Here you can check out our new products with fair price on our website</p>
+    </div>
+
+    <div class="row mx-auto container" id="productList">
+      <!-- ✅ All your product blocks remain here -->
+      <!-- Example: -->
+      <div class="product text-center col-lg-3 col-md-4 col-12">
+        <img onclick="window.location.href='sproduct.html';" class="img-fluid mb-3" src="shop/1 (7).jpg" alt="">
+        <div class="star">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <h5 class="p.name">T-shirt</h5>
+        <h4 class="p.price">₹400</h4>
+        <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/25.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">T-shirt</h5>
+      <h4 class="p.price">₹200</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+  <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/21.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">sweatshirt</h5>
+      <h4 class="p.price">₹800</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+<div class="product text-center col-lg-3 col-md-4 col-12">
+      <img onclick="window.location.href='sproduct.html';" class="img-fluid mb-3" src="shop/2 (7).jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">Sports Boot</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+    <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/3 (4).jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">watch</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+  
+  <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/5 (2).jpg" alt="">
+      <div class="star">
+<i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">cap</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+  <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/6 (2).jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">jacket</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+
+<div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/7.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">sneaker</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+      <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/8 (1).jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">jacket</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+<div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/9.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">back pack</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+  <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/10.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">watch</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+<div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/11.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">cap</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+      <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/12.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">sneakers</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+  
+<div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/13.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">Sports Boot</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">watch</button>
+  </div>
+  <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/14.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">Sports Boot</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+
+  <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/15.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">cap</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+      <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/16.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">t-shirt</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+<div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/17.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">jacket</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+  <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/18.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">cap</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+
+<div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/19.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">hoodie</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+  <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/20.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">anarkali set</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+<div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/22.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">back pack</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+  <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/23.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">t-shirt</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+
+<div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/15375689.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">one piece</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+  <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/24.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">t-shirt</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+<div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/15375698.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">one piece</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+  <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="images/kt.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">Sports Boot</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+
+<div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/00bb4aef6aea09791cbce17836252c8e.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">saree</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+  <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/11516605060272-Jaipur-Kurti-Women-Kurta-Sets-2241516605060084-1.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">kurti set</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+<div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/c9dd812bd2d75678b0339430dc498e2e.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">saree</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+  <div class="product text-center col-lg-3 col-md-4 col-12">
+      <img onclick="window.location.href='s1product.html';" class="img-fluid mb-3" src="shop/24e60b824fa4a4cc39ed2352fe12ea05.png" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">bodycon</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+<div class="product text-center col-lg-3 col-md-4 col-12">
+      <img class="img-fluid mb-3" src="shop/5ffa2f8bd4c790f173d38c847a29ce65.jpg" alt="">
+      <div class="star">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <h5 class="p.name">kurti set</h5>
+      <h4 class="p.price">₹400</h4>
+      <button class="buy-btn">Buy Now</button>
+  </div>
+
+
+
+    
+    </div>
+
+
+
+    <!-- PAGINATION -->
+    <nav aria-label="...">
+      <ul class="pagination mt-5">
+        <li class="page-item disabled">
+          <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+        </li>
+        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+        <li class="page-item"><a class="page-link" href="#">2</a></li>
+        <li class="page-item"><a class="page-link" href="#">3</a></li>
+        <li class="page-item"><a class="page-link" href="#">Next</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="mt-5 py-5">
+    <div class="row container-fluid pt-5">
+      <div class="footer-one col-lg-3 col-md-6 col-12">
+        <img src="images/logo.png" alt="">
+        <p>bootstrapping learning curve lean startup disruptive. Marketing long tail disruptive agile development partner...</p>
+      </div>
+      <div class="footer-one col-lg-3 col-md-6 col-12 mb-3">
+        <h5 class="pb-2">Featured</h5>
+        <ul class="text-uppercase list-unstyled">
+          <li><a href="#">Watches</a></li>
+          <li><a href="#">Men</a></li>
+          <li><a href="#">Women</a></li>
+          <li><a href="#">Boys</a></li>
+          <li><a href="#">Girls</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Shoes</a></li>
+          <li><a href="#">Clothes</a></li>
+        </ul>
+      </div>
+      <div class="footer-one col-lg-3 col-md-6 col-12 mb-3">
+        <h5 class="pb-2">Contact Us</h5>
+        <div><h6 class="text-uppercase">Address</h6><p>Bhubneswar, Sahid Nagar</p></div>
+        <div><h6 class="text-uppercase">Phone</h6><p>7736877882</p></div>
+        <div><h6 class="text-uppercase">Email</h6><p>xyz@gmail.com</p></div>
+      </div>
+      <div class="footer-one col-lg-3 col-md-6 col-12">
+        <h5 class="pb-2">Instagram</h5>
+        <div class="row">
+          <img class="img-fluid w-25 h-100 m-2" src="images/1 (6).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/2 (6).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/3 (3).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/4 (4).jpg" alt="">
+          <img class="img-fluid w-25 h-100 m-2" src="images/5 (1).jpg" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="copyright mt-5">
+      <div class="row container mx-auto">
+        <div class="col-lg-3 col-md-6 col-12 mb-4"><img src="images/payment.png" alt=""></div>
+        <div class="col-lg-4 col-md-6 col-12 mb-2"><p>© 2017 All Rights Reserved Terms of Use and Privacy Policy</p></div>
+        <div class="col-lg-4 col-md-6 col-12">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"></script>
+
+  <!-- Search Filter Script -->
+  <script>
+    const searchIcon = document.getElementById("searchIcon");
+    const searchBox = document.getElementById("searchBox");
+    const products = document.querySelectorAll(".product");
+
+    // Toggle search bar when clicking icon
+    searchIcon.addEventListener("click", () => {
+      searchBox.classList.toggle("d-none");
+      searchBox.focus();
+    });
+
+    // Filter products
+    searchBox.addEventListener("keyup", () => {
+      const value = searchBox.value.toLowerCase();
+      products.forEach(product => {
+        const name = product.querySelector(".p\\.name").textContent.toLowerCase();
+        const price = product.querySelector(".p\\.price").textContent.toLowerCase();
+        if (name.includes(value) || price.includes(value)) {
+          product.style.display = "block";
+        } else {
+          product.style.display = "none";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
